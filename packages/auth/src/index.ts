@@ -14,7 +14,23 @@ export function createAuth() {
 
       schema: schema,
     }),
-    trustedOrigins: [env.CORS_ORIGIN, "cashory-demo://", "exp://", "http://localhost:8081"],
+    trustedOrigins: [
+      env.CORS_ORIGIN,
+      "cashory-demo://",
+      "exp://",
+      "http://localhost:8081",
+      "mybettertapp://",
+      ...(env.NODE_ENV === "development"
+        ? [
+            "exp://",
+            "exp://**",
+            "exp://localhost:8081",
+            "http://localhost:8081",
+            "http://localhost:*",
+            "http://192.168.*:*",
+          ]
+        : []),
+    ],
     emailAndPassword: {
       enabled: true,
     },
